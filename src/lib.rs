@@ -549,7 +549,11 @@ macro_rules! impl_integer_for_isize {
             /// `other`.
             #[inline]
             fn lcm(&self, other: &Self) -> Self {
-                self.gcd_lcm(other).1
+                if self.is_zero() || other.is_zero() {
+                    Self::zero()
+                } else {
+                    self.gcd_lcm(other).1
+                }
             }
 
             /// Calculates the Greatest Common Divisor (GCD) and
@@ -750,6 +754,9 @@ macro_rules! impl_integer_for_isize {
             fn test_lcm() {
                 assert_eq!((1 as $T).lcm(&0), 0 as $T);
                 assert_eq!((0 as $T).lcm(&1), 0 as $T);
+                let min = <$T>::min_value();
+                assert_eq!(min.lcm(&0), 0);
+                assert_eq!(crate::lcm(0, min), 0);
                 assert_eq!((1 as $T).lcm(&1), 1 as $T);
                 assert_eq!((-1 as $T).lcm(&1), 1 as $T);
                 assert_eq!((1 as $T).lcm(&-1), 1 as $T);
