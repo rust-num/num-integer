@@ -282,7 +282,10 @@ pub trait Integer: Sized + Num + PartialOrd + Ord + Eq {
         (self.div_floor(other), self.mod_floor(other))
     }
 
-    /// Rounds up to nearest multiple of argument.
+    /// Returns the nearest multiple of other that is not less than self when other is positive.
+    ///
+    /// For signed types, the direction follows floor-modulus arithmetic, so a negative other may return a
+    /// numerically smaller value.
     ///
     /// # Notes
     ///
@@ -315,7 +318,10 @@ pub trait Integer: Sized + Num + PartialOrd + Ord + Eq {
             }
     }
 
-    /// Rounds down to nearest multiple of argument.
+    /// Returns the nearest multiple of other that is not greater than self when other is positive.
+    ///
+    /// For signed types, the direction follows floor-modulus arithmetic, so a negative other may return a
+    /// numerically larger value.
     ///
     /// # Notes
     ///
